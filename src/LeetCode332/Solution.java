@@ -19,6 +19,8 @@ class Solution {
     // Also we will use a HashMap, saving: | Node | Destinations | e.g.: | JFK | SFO -> ATL |
     // For Destinations we are using LinkedList
     // We are going to order the destinations lexicographically. e.g.: | JFK | ATL -> SFO |
+
+    // Time: O(V x E); Space: O(V)
     public List<String> findItinerary(List<List<String>> tickets) {
         
     }
