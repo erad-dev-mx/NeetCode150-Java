@@ -1,6 +1,6 @@
 package LeetCode332;
 
-import java.util.List;
+import java.util.*;
 
 class Solution {
     // tickets: [[MUC, LHR], [JFK, MUC], [SFO, SJC], [LHR, SFO]]
@@ -22,6 +22,32 @@ class Solution {
 
     // Time: O(V x E); Space: O(V)
     public List<String> findItinerary(List<List<String>> tickets) {
-        
+        // Create a map to store destinations
+        Map<String, List<String>> graph = new HashMap<>();
+        for (List<String> ticket : tickets) {
+            String from = ticket.get(0);
+            String to = ticket.get(1);
+            graph.computeIfAbsent(from, k -> new ArrayList<>()).add(to);
+        }
+
+        // Sort destinations
+        for (List<String> destinations : graph.values()) {
+            Collections.sort(destinations);
+        }
+
+        // Start the itinerary from JFK
+        LinkedList<String> itinerary = new LinkedList<>();
+        dfs("JFK", graph, itinerary);
+
+        return itinerary;
+    }
+
+    private static void dfs(String airport, Map<String, List<String>> graph, LinkedList<String> itinerary) {
+        List<String> destinations = graph.get(airport);
+        while (destinations != null && !destinations.isEmpty()) {
+            String next = destinations.remove(0);
+            dfs(next, graph, itinerary);
+        }
+        itinerary.addFirst(airport);
     }
 }
